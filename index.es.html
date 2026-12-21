@@ -1,99 +1,17 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Commerce Toolkit</title>
-<style>
-body{font:16px system-ui;max-width:900px;margin:auto;padding:24px;background:#f7f7f5;color:#17212b}section{background:white;border:1px solid #ddd;border-radius:14px;padding:20px;margin:18px 0}label{display:block;margin:10px 0}input,textarea{box-sizing:border-box;width:100%;padding:9px}button{padding:10px 16px;border:0;border-radius:8px;background:#146b5d;color:white;cursor:pointer}output{display:block;white-space:pre-wrap;background:#eef6f3;padding:14px;margin-top:14px;border-radius:8px}.error{background:#fff0f0;color:#8b1a1a}
-</style>
-</head>
-<body>
-<main>
-<nav aria-label="Idioma"><a href="index.html" lang="fr" hreflang="fr">Français</a></nav>
-<h1>Commerce Toolkit</h1>
-<p>Herramientas sin conexión y sin seguimiento. Todos los cálculos se realizan en este navegador; no se envía ningún dato.</p>
-
-<section>
-<h2>Rentabilidad por pedido</h2>
-<form id="unitEconomics">
-<label>Ingresos netos sin IVA <input name="revenue" type="number" step="any" value="80" required></label>
-<label>Producto <input name="product" type="number" step="any" value="30" required></label>
-<label>Embalaje <input name="packaging" type="number" step="any" value="3" required></label>
-<label>Envío <input name="shipping" type="number" step="any" value="7" required></label>
-<label>Pago <input name="payment" type="number" step="any" value="2" required></label>
-<label>Otros costes variables <input name="other" type="number" step="any" value="1" required></label>
-<label>CAC <input name="cac" type="number" step="any" value="15" required></label>
-<label>Costes fijos <input name="fixed" type="number" step="any" value="5000" required></label>
-<button>Calcular</button>
-<output></output>
-</form>
-</section>
-
-<section>
-<h2>Adquisición</h2>
-<form id="acquisition">
-<label>Gasto publicitario <input name="spend" type="number" step="any" value="2000" required></label>
-<label>Nuevos clientes <input name="customers" type="number" step="1" value="100" required></label>
-<label>Ventas atribuidas sin IVA <input name="sales" type="number" step="any" value="8000" required></label>
-<button>Calcular</button>
-<output></output>
-</form>
-</section>
-
-<section>
-<h2>Reaprovisionamiento</h2>
-<form id="stock">
-<label>Stock disponible <input name="onHand" type="number" step="1" value="100" required></label>
-<label>Recepciones previstas <input name="incoming" type="number" step="1" value="50" required></label>
-<label>Ventas / día <input name="daily" type="number" step="any" value="5" required></label>
-<label>Plazo <input name="lead" type="number" step="any" value="14" required></label>
-<label>Días de seguridad <input name="buffer" type="number" step="any" value="7" required></label>
-<label>Horizonte de cobertura <input name="horizon" type="number" step="any" value="30" required></label>
-<button>Calcular</button>
-<output></output>
-</form>
-</section>
-
-<section>
-<h2>Análisis de varias referencias</h2>
-<p>Pega aquí los datos CSV (cabecera: <code>sku;stock;entrant;ventes_jour;delai_jours;securite_jours;couverture_jours</code>).</p>
-<form id="batch">
-<textarea name="csv" rows="7">sku;stock;entrant;ventes_jour;delai_jours;securite_jours;couverture_jours
-REF-001;100;50;5;14;7;30
-REF-002;20;0;2;10;5;30</textarea>
-<button>Analizar las referencias</button>
-<output></output>
-</form>
-</section>
-</main>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Commerce Toolkit</title><style>
+:root{color-scheme:light;--ink:#172637;--accent:#116b61;--line:#d9e2e4}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f4f7f6;color:var(--ink)}main{max-width:1050px;margin:auto;padding:32px 18px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:0 0 12px}h2{font-size:1.2rem;margin:0 0 18px}.intro{max-width:760px;margin:0 0 24px;color:#425564}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}label{display:block;font-size:.88rem;font-weight:600;margin:10px 0 4px}input,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid #8da3aa;border-radius:6px;color:var(--ink);background:#fff}button{margin-top:16px;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:650;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d89d35;outline-offset:2px}.results{margin-top:15px;padding:12px;background:#edf5f2;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}.batch{margin-top:16px}textarea{min-height:130px;font-family:monospace}.small{font-size:.87rem;color:#425564}footer{margin-top:24px;color:#425564;font-size:.85rem}
+</style></head><body><main><nav aria-label="Idioma"><a href="index.html" lang="fr" hreflang="fr">Français</a></nav><h1>Commerce Toolkit</h1><p class="intro">Estima tu margen por pedido, tu adquisición y tus necesidades de stock. Los importes utilizan una misma moneda y no incluyen impuestos cuando corresponde. Ejemplos ficticios editables; no se envía ningún dato.</p><div class="cards">
+<section><h2>Rentabilidad de un pedido</h2><form data-tool="unitEconomics"><label for="unitEconomics-revenue">Ingresos netos sin IVA</label><input id="unitEconomics-revenue" name="revenue" type="number" step="any" min="0" required value="40"><label for="unitEconomics-product">Coste del producto</label><input id="unitEconomics-product" name="product" type="number" step="any" min="0" required value="10"><label for="unitEconomics-packaging">Embalaje</label><input id="unitEconomics-packaging" name="packaging" type="number" step="any" min="0" required value="2"><label for="unitEconomics-shipping">Envío a tu cargo</label><input id="unitEconomics-shipping" name="shipping" type="number" step="any" min="0" required value="5"><label for="unitEconomics-payment">Gastos de pago</label><input id="unitEconomics-payment" name="payment" type="number" step="any" min="0" required value="1"><label for="unitEconomics-other">Otros costes variables (devoluciones incluidas)</label><input id="unitEconomics-other" name="other" type="number" step="any" min="0" required value="2"><label for="unitEconomics-cac">CAC imputado al pedido</label><input id="unitEconomics-cac" name="cac" type="number" step="any" min="0" required value="8"><label for="unitEconomics-fixed">Costes fijos del periodo</label><input id="unitEconomics-fixed" name="fixed" type="number" step="any" min="0" required value="120"><button type="submit">Calcular</button><div class="results" role="status" aria-live="polite">Modifica los valores y luego calcula.</div></form></section><section><h2>Adquisición</h2><form data-tool="acquisition"><label for="acquisition-spend">Gasto publicitario</label><input id="acquisition-spend" name="spend" type="number" step="any" min="0" required value="100"><label for="acquisition-customers">Nuevos clientes atribuidos</label><input id="acquisition-customers" name="customers" type="number" step="any" min="0" required value="5"><label for="acquisition-sales">Ventas atribuidas sin IVA</label><input id="acquisition-sales" name="sales" type="number" step="any" min="0" required value="300"><button type="submit">Calcular</button><div class="results" role="status" aria-live="polite">Modifica los valores y luego calcula.</div></form></section><section><h2>Stock y reaprovisionamiento</h2><form data-tool="stock"><label for="stock-onHand">Stock físico</label><input id="stock-onHand" name="onHand" type="number" step="any" min="0" required value="30"><label for="stock-incoming">Recepciones previstas</label><input id="stock-incoming" name="incoming" type="number" step="any" min="0" required value="10"><label for="stock-daily">Ventas / día</label><input id="stock-daily" name="daily" type="number" step="any" min="0" required value="5"><label for="stock-lead">Plazo de reaprovisionamiento (días)</label><input id="stock-lead" name="lead" type="number" step="any" min="0" required value="7"><label for="stock-buffer">Días de seguridad</label><input id="stock-buffer" name="buffer" type="number" step="any" min="0" required value="2"><label for="stock-horizon">Horizonte de cobertura (días)</label><input id="stock-horizon" name="horizon" type="number" step="any" min="0" required value="14"><button type="submit">Calcular</button><div class="results" role="status" aria-live="polite">Modifica los valores y luego calcula.</div></form></section>
+</div><section class="batch"><h2>Análisis de varias referencias</h2><p class="small">Copia los datos de ejemplo o pega tus propias líneas. Encabezado CSV sin cambios: <code>sku;stock;entrant;ventes_jour;delai_jours;securite_jours;couverture_jours</code>. Los decimales con coma también se aceptan. Nada sale de tu navegador.</p><label for="inventoryCsv">Datos CSV</label><textarea id="inventoryCsv" spellcheck="false">sku;stock;entrant;ventes_jour;delai_jours;securite_jours;couverture_jours
+DEMO-A;30;10;5;7;2;14
+DEMO-B;8;0;2;5;2;14</textarea><button id="analyze" type="button">Analizar las referencias</button><div id="batchResults" class="results" role="status" aria-live="polite">El análisis aparecerá aquí.</div></section><footer>Solo ejemplos ficticios. Comprueba tus hipótesis antes de tomar cualquier decisión.</footer></main>
 <script src="toolkit.js"></script>
 <script>
-const fmt=(value,suffix='')=>value===null?'No calculable':new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(value)+suffix;
-const fieldNames={'Recette nette':'Ingresos netos','Produit':'Producto','Emballage':'Embalaje','Expédition':'Envío','Paiement':'Pago','Autres coûts variables':'Otros costes variables','Charges fixes':'Costes fijos','Dépenses publicitaires':'Gasto publicitario','Ventes attribuées':'Ventas atribuidas','Stock disponible':'Stock disponible','Réceptions attendues':'Recepciones previstas','Ventes / jour':'Ventas / día','Délai':'Plazo','Jours de sécurité':'Días de seguridad','Horizon de couverture':'Horizonte de cobertura','Nouveaux clients':'Nuevos clientes','Stocks':'Stock'};
-function translateError(message){
-  let text=String(message);
-  for(const [fr,es] of Object.entries(fieldNames)) text=text.split(fr).join(es);
-  return text
-    .replace(' : nombre entier requis',' : se requiere un número entero')
-    .replace(' : unités entières requises',' : se requieren unidades enteras')
-    .replace(' doit être un nombre valide ≥ ',' debe ser un número válido ≥ ')
-    .replace('En-tête attendu : ','Encabezado esperado: ')
-    .replace(/Ligne (\d+) invalide/g,'Línea $1 no válida')
-    .replace('SKU dupliqué : ','SKU duplicado: ');
-}
-function run(id,fn){
-  const form=document.querySelector('#'+id),output=form.querySelector('output');
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    try{output.className='';output.textContent=fn(Object.fromEntries(new FormData(form)))}
-    catch(error){output.className='error';output.textContent=translateError(error.message)}
-  });
-}
-run('unitEconomics',v=>{const r=Toolkit.unitEconomics(v);return `Margen antes del CAC: ${fmt(r.contribution,' €')}\nMargen después del CAC: ${fmt(r.afterCac,' €')}\nTasa de margen: ${fmt(r.marginRate===null?null:r.marginRate*100,' %')}\nPedidos para alcanzar el equilibrio: ${fmt(r.breakEvenOrders)}\nCAC máximo: ${fmt(r.maxCac,' €')}`});
-run('acquisition',v=>{const r=Toolkit.acquisition(v);return `CAC: ${fmt(r.cac,' €')}\nROAS: ${fmt(r.roas)}\nIngresos por cliente: ${fmt(r.revenuePerCustomer,' €')}`});
-run('stock',v=>{const r=Toolkit.replenishment(v);return `Días de cobertura: ${fmt(r.daysOfCover)}\nPunto de pedido: ${fmt(r.reorderPoint,' unidades')}\nCantidad sugerida: ${fmt(r.suggestedOrder,' unidades')}\n¿Pedido necesario?: ${r.needsOrder?'Sí':'No'}`});
-run('batch',v=>Toolkit.analyzeCsv(v.csv).map(r=>`${r.sku}: cobertura ${fmt(r.daysOfCover)} días, cantidad sugerida ${fmt(r.suggestedOrder)} unidades, pedido necesario: ${r.needsOrder?'Sí':'No'}`).join('\n'));
-</script>
-</body>
-</html>
+const labels={unitEconomics:{preAds:'Margen antes de publicidad',breakEvenCac:'CAC máximo para alcanzar el equilibrio',contribution:'Margen después del CAC',marginRate:'Tasa de margen (%)',breakEvenOrders:'Pedidos para alcanzar el equilibrio'},acquisition:{cac:'Coste de adquisición por cliente',roas:'ROAS'},stock:{position:'Posición de stock (físico + previsto)',threshold:'Umbral de alerta',coverageDays:'Cobertura física (días)',reorder:'Cantidad sugerida para pedir',alert:'Alerta de posición',physicalAlert:'Alerta de stock físico'}};
+const fmt=v=>v===null?'No calculable':typeof v==='boolean'?(v?'Sí':'No'):new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(v);
+const fieldNames={'Recette HT':'Ingresos sin IVA','Produit':'Producto','Emballage':'Embalaje','Expédition':'Envío','Paiement':'Pago','Autres coûts variables':'Otros costes variables','Charges fixes':'Costes fijos','Dépenses publicitaires':'Gasto publicitario','Nouveaux clients':'Nuevos clientes','Ventes attribuées HT':'Ventas atribuidas sin IVA','Stock disponible':'Stock disponible','Réceptions attendues':'Recepciones previstas','Ventes / jour':'Ventas / día','Délai':'Plazo','Jours de sécurité':'Días de seguridad','Horizon de couverture':'Horizonte de cobertura','Stocks':'Stock'};
+function translateError(message){let text=String(message);for(const [fr,es] of Object.entries(fieldNames))text=text.split(fr).join(es);return text.replace(' : nombre entier requis',' : se requiere un número entero').replace(' : unités entières requises',' : se requieren unidades enteras').replace(' doit être un nombre valide ≥ ',' debe ser un número válido ≥ ').replace('En-tête attendu : ','Encabezado esperado: ').replace(/Ligne (\d+) invalide/g,'Línea $1 no válida').replace('SKU dupliqué : ','SKU duplicado: ');}
+document.querySelectorAll('form[data-tool]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const out=form.querySelector('.results');try{const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));const result=CommerceToolkit[form.dataset.tool](data);out.textContent=Object.entries(result).map(([k,v])=>labels[form.dataset.tool][k]+' : '+fmt(v)).join('\n');}catch(error){out.textContent='Error: '+translateError(error.message);}}));
+document.querySelector('#analyze').addEventListener('click',()=>{const out=document.querySelector('#batchResults');try{out.textContent=CommerceToolkit.inventoryReport(document.querySelector('#inventoryCsv').value).map(r=>r.sku+' — cobertura física: '+fmt(r.coverageDays)+' días; cantidad sugerida: '+fmt(r.reorder)+'; alerta de posición: '+fmt(r.alert)+'; alerta de stock físico: '+fmt(r.physicalAlert)).join('\n');}catch(error){out.textContent='Error: '+translateError(error.message);}});
+</script></body></html>
