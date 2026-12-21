@@ -1,0 +1,12 @@
+const {unitEconomics, acquisition, stock, inventoryReport} = require('./toolkit.js');
+const assert = require('node:assert/strict');
+assert.ok((()=>{const r=unitEconomics({revenue:40,product:10,packaging:2,shipping:5,payment:1,other:2,cac:8,fixed:120});return r.contribution===12&&r.breakEvenOrders===10&&r.breakEvenCac===20&&r.marginRate===30})(), "marge et seuil");
+assert.ok((()=>unitEconomics({revenue:10,product:15,packaging:0,shipping:0,payment:0,other:0,cac:0,fixed:100}).breakEvenOrders===null)(), "marge négative");
+assert.ok((()=>acquisition({spend:100,customers:5,sales:300}).cac===20&&acquisition({spend:100,customers:5,sales:300}).roas===3)(), "acquisition");
+assert.ok((()=>acquisition({spend:0,customers:0,sales:0}).roas===null)(), "acquisition sans vente");
+assert.ok((()=>{const r=stock({onHand:30,incoming:10,daily:5,lead:7,buffer:2,horizon:14});return r.threshold===45&&r.alert&&r.reorder===75&&r.coverageDays===6})(), "stock");
+assert.ok((()=>stock({onHand:0,incoming:0,daily:0,lead:7,buffer:2,horizon:14}).coverageDays===null)(), "stock sans demande");
+assert.ok((()=>inventoryReport("sku;stock;entrant;ventes_jour;delai_jours;securite_jours;couverture_jours\nDEMO;30;10;5;7;2;14")[0].reorder===75)(), "lecture CSV");
+assert.ok((()=>{try{acquisition({spend:-1,customers:0,sales:0});return false}catch{return true}})(), "entrée invalide");
+assert.ok((()=>{try{inventoryReport("sku;stock;entrant;ventes_jour;delai_jours;securite_jours;couverture_jours\nA;1;0;1;1;1;1\nA;1;0;1;1;1;1");return false}catch{return true}})(), "SKU dupliqué");
+console.log('9 tests passed');
